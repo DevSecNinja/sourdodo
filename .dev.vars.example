@@ -15,3 +15,10 @@ ACCESS_AUD=replace-with-your-access-application-aud
 # LOCAL DEV ONLY: skip Cloudflare Access JWT verification so the app is usable
 # without logging in. NEVER set this in production.
 ACCESS_DEV_BYPASS=1
+
+# Household members. In the demo the person is chosen in the UI (sent as a hint
+# header); in production, map each name to their Access email(s), comma-separated.
+PERSON_A=JP
+PERSON_B=Ly
+PERSON_A_EMAILS=
+PERSON_B_EMAILS=

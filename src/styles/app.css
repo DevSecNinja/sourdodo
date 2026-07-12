@@ -294,3 +294,41 @@ button:disabled {
   margin: 0;
   padding: 0;
 }
+
+.identity-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.identity-greeting {
+  font-weight: 600;
+}
+
+.identity-switch {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chip-active {
+  background: var(--color-crust);
+  border-color: var(--color-crust);
+  color: #fff;
+  font-weight: 600;
+}

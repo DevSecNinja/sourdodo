@@ -15,6 +15,12 @@ import type {
   ScheduleDTO,
   ScheduleCreate,
 } from '../core/types';
+import { identityHeaders } from './identity';
+
+export interface MeDTO {
+  current: string;
+  people: string[];
+}
 
 export class ApiError extends Error {
   constructor(
@@ -34,6 +40,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       ...init,
       headers: {
         'content-type': 'application/json',
+        ...identityHeaders(),
         ...(init?.headers ?? {}),
       },
     });
@@ -57,6 +64,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  // Identity
+  me: () => request<MeDTO>('/me'),
+
   // Starters
   listStarters: () => request<StarterWithStatusDTO[]>('/starters'),
   getStarter: (id: string) => request<StarterWithStatusDTO>(`/starters/${id}`),

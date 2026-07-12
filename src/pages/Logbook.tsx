@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from '../lib/apiClient';
-import { formatDateTime, toDateInputValue } from '../lib/format';
+import { formatDate, toDateInputValue } from '../lib/format';
 
 export default function Logbook() {
   const queryClient = useQueryClient();
@@ -156,7 +156,7 @@ export default function Logbook() {
         {bakesQuery.data?.map((bake) => (
           <li key={bake.id} className="card">
             <div className="card-row">
-              <strong>{formatDateTime(bake.bakeDate)}</strong>
+              <strong>{formatDate(bake.bakeDate)}</strong>
               <span>
                 {bake.rating ? '★'.repeat(bake.rating) : ''}
                 <button
@@ -172,6 +172,7 @@ export default function Logbook() {
               {[recipeName.get(bake.recipeId ?? ''), starterName.get(bake.starterId ?? '')]
                 .filter(Boolean)
                 .join(' · ') || 'No recipe/starter linked'}
+              {bake.bakedBy && ` · baked by ${bake.bakedBy}`}
             </p>
             {bake.notes && <p style={{ margin: 'var(--space-2) 0 0' }}>{bake.notes}</p>}
             {(bake.crumb || bake.crust || bake.rise) && (

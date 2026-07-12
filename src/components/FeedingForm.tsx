@@ -1,35 +1,52 @@
 import { useState, type FormEvent } from 'react';
 import type { FeedingCreate } from '../core/types';
-import { toLocalInputValue } from '../lib/format';
+import { nowInputValue, inputValueToIso } from '../lib/format';
+import { type StarterMethod, formatRatio, suggestFeeding } from '../core/starterMethods';
 
 interface Props {
   onSubmit: (data: FeedingCreate) => void;
   pending?: boolean;
+  method?: StarterMethod | undefined;
 }
 
-export default function FeedingForm({ onSubmit, pending }: Props) {
-  const [fedAt, setFedAt] = useState(() => toLocalInputValue(new Date()));
-  const [flourGrams, setFlourGrams] = useState('50');
-  const [waterGrams, setWaterGrams] = useState('50');
+export default function FeedingForm({ onSubmit, pending, method }: Props) {
+  const suggested = method ? suggestFeeding(method) : null;
+  const [fedAt, setFedAt] = useState(() => nowInputValue());
+  const [flourGrams, setFlourGrams] = useState(() => String(suggested?.flourGrams ?? 50));
+  const [waterGrams, setWaterGrams] = useState(() => String(suggested?.waterGrams ?? 50));
   const [notes, setNotes] = useState('');
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     onSubmit({
-      fedAt: new Date(fedAt).toISOString(),
+      fedAt: inputValueToIso(fedAt),
       flourGrams: Number(flourGrams) || 0,
       waterGrams: Number(waterGrams) || 0,
       notes: notes.trim() || null,
     });
     setNotes('');
-    setFedAt(toLocalInputValue(new Date()));
+    setFedAt(nowInputValue());
   }
 
   return (
     <form onSubmit={handleSubmit} className="card">
       <h3>Log a feeding</h3>
+      {suggested && method && (
+        <button
+          type="button"
+          className="chip"
+          style={{ marginBottom: 'var(--space-2)' }}
+          onClick={() => {
+            setFlourGrams(String(suggested.flourGrams));
+            setWaterGrams(String(suggested.waterGrams));
+          }}
+        >
+          Use {method.name} ({formatRatio(method)}): {suggested.flourGrams} g flour ·{' '}
+          {suggested.waterGrams} g water
+        </button>
+      )}
       <div className="field">
-        <label htmlFor="fedAt">When</label>
+        <label htmlFor="fedAt">When (Amsterdam time)</label>
         <input
           id="fedAt"
           type="datetime-local"

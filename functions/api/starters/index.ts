@@ -58,13 +58,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const id = uuid();
   const now = nowIso();
   const createdAt = isNonEmptyString(body.createdAt) ? body.createdAt : now;
+  const methodId = isNonEmptyString(body.methodId) ? body.methodId : null;
 
   await env.DB.prepare(
     `INSERT INTO starters
-       (id, name, flour_type, created_at, feeding_interval_minutes, notes, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+       (id, name, flour_type, created_at, feeding_interval_minutes, notes, method_id, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
   )
-    .bind(id, body.name.trim(), body.flourType.trim(), createdAt, interval, body.notes ?? null, now)
+    .bind(
+      id,
+      body.name.trim(),
+      body.flourType.trim(),
+      createdAt,
+      interval,
+      body.notes ?? null,
+      methodId,
+      now,
+    )
     .run();
 
   const row = await env.DB.prepare('SELECT * FROM starters WHERE id = ?')

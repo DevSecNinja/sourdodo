@@ -22,3 +22,10 @@ database_id = "00000000-0000-0000-0000-000000000000"
 [vars]
 ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
 ACCESS_AUD = "replace-with-your-access-application-aud"
+
+# Household members. Names shown in the app; emails map an Access-authenticated
+# login to a name so feedings/bakes are attributed (comma-separated per person).
+PERSON_A = "JP"
+PERSON_B = "Ly"
+PERSON_A_EMAILS = ""
+PERSON_B_EMAILS = ""

@@ -15,6 +15,7 @@ export interface StarterDTO {
   createdAt: string;
   feedingIntervalMinutes: number;
   notes: string | null;
+  methodId: string | null;
   updatedAt: string;
 }
 
@@ -32,6 +33,7 @@ export interface FeedingDTO {
   flourGrams: number;
   waterGrams: number;
   notes: string | null;
+  fedBy: string | null;
   createdAt: string;
 }
 
@@ -63,6 +65,7 @@ export interface BakeDTO {
   crumb: string | null;
   crust: string | null;
   rise: string | null;
+  bakedBy: string | null;
   createdAt: string;
 }
 
@@ -103,6 +106,7 @@ export interface StarterCreate {
   createdAt?: string;
   feedingIntervalMinutes?: number;
   notes?: string | null;
+  methodId?: string | null;
 }
 
 export interface StarterUpdate {
@@ -110,6 +114,7 @@ export interface StarterUpdate {
   flourType?: string;
   feedingIntervalMinutes?: number;
   notes?: string | null;
+  methodId?: string | null;
 }
 
 export interface FeedingCreate {
@@ -168,6 +173,7 @@ export interface StarterRow {
   created_at: string;
   feeding_interval_minutes: number;
   notes: string | null;
+  method_id: string | null;
   updated_at: string;
 }
 
@@ -178,6 +184,7 @@ export interface FeedingRow {
   flour_grams: number;
   water_grams: number;
   notes: string | null;
+  fed_by: string | null;
   created_at: string;
 }
 
@@ -209,6 +216,7 @@ export interface BakeRow {
   crumb: string | null;
   crust: string | null;
   rise: string | null;
+  baked_by: string | null;
   created_at: string;
 }
 

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { buildSchedule, defaultProcess, type ProcessStepInput } from '../core/scheduling';
 import { api, ApiError } from '../lib/apiClient';
-import { formatDateTime, toLocalInputValue } from '../lib/format';
+import { formatDateTime, toInputValue, inputValueToIso } from '../lib/format';
 
 export default function PlanBake() {
   const queryClient = useQueryClient();
@@ -10,13 +10,13 @@ export default function PlanBake() {
     const d = new Date();
     d.setHours(d.getHours() + 14);
     d.setMinutes(0, 0, 0);
-    return toLocalInputValue(d);
+    return toInputValue(d);
   });
   const [name, setName] = useState('');
   const [steps, setSteps] = useState<ProcessStepInput[]>(() => defaultProcess());
 
   const now = new Date();
-  const targetDate = useMemo(() => new Date(targetLocal), [targetLocal]);
+  const targetDate = useMemo(() => new Date(inputValueToIso(targetLocal)), [targetLocal]);
 
   const schedule = useMemo(() => {
     if (Number.isNaN(targetDate.getTime())) return null;
@@ -74,7 +74,7 @@ export default function PlanBake() {
           />
         </div>
         <div className="field">
-          <label htmlFor="target">Bake ready at</label>
+          <label htmlFor="target">Bake ready at (Amsterdam time)</label>
           <input
             id="target"
             type="datetime-local"

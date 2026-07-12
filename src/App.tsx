@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
+import IdentityBar from './components/IdentityBar';
 import Starters from './pages/Starters';
 import StarterDetail from './pages/StarterDetail';
 import PlanBake from './pages/PlanBake';
@@ -18,6 +19,7 @@ export default function App() {
   return (
     <>
       <main className="app">
+        <IdentityBar />
         <Routes>
           <Route path="/" element={<Starters />} />
           <Route path="/starters/:id" element={<StarterDetail />} />

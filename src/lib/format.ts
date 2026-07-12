@@ -1,15 +1,31 @@
-// Small presentation helpers shared across pages.
+// Presentation helpers shared across pages. All display formatting and all
+// datetime-local / date inputs use Amsterdam (Europe/Amsterdam) wall-clock time
+// regardless of the device timezone (see src/core/datetime.ts).
+
+import {
+  formatInTz,
+  toTzInputValue,
+  toTzDateInputValue,
+  wallTimeToUtc,
+} from '../core/datetime';
 
 export function formatDateTime(iso: string | null | undefined): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleString(undefined, {
+  return formatInTz(iso, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    hourCycle: 'h23',
+  });
+}
+
+export function formatDate(iso: string | null | undefined): string {
+  return formatInTz(iso, {
+    weekday: 'short',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   });
 }
 
@@ -26,17 +42,22 @@ export function formatDuration(minutes: number | null | undefined): string {
   return parts.join(' ');
 }
 
-/** Local datetime string suitable for an <input type="datetime-local">. */
-export function toLocalInputValue(date: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return (
-    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-    `T${pad(date.getHours())}:${pad(date.getMinutes())}`
-  );
+/** Amsterdam wall time for a <input type="datetime-local"> value, from an instant. */
+export function toInputValue(date: Date): string {
+  return toTzInputValue(date.toISOString());
 }
 
-/** ISO date string (yyyy-mm-dd) for an <input type="date">. */
+/** Amsterdam wall time for "now" as a datetime-local input value. */
+export function nowInputValue(): string {
+  return toTzInputValue(new Date().toISOString());
+}
+
+/** Convert a datetime-local value (Amsterdam wall time) back to a UTC ISO string. */
+export function inputValueToIso(wall: string): string {
+  return wallTimeToUtc(wall).toISOString();
+}
+
+/** Amsterdam calendar date for a <input type="date"> value, from an instant. */
 export function toDateInputValue(date: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return toTzDateInputValue(date.toISOString());
 }

@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from '../lib/apiClient';
 import FeedingForm from '../components/FeedingForm';
 import { formatDateTime, formatDuration } from '../lib/format';
+import { getMethod, formatRatio } from '../core/starterMethods';
 
 export default function StarterDetail() {
   const { id = '' } = useParams();
@@ -82,9 +83,36 @@ export default function StarterDetail() {
             </div>
           </div>
 
+          {(() => {
+            const method = getMethod(starter.methodId);
+            if (!method) return null;
+            return (
+              <div className="card">
+                <div className="card-row">
+                  <strong>Following {method.name}</strong>
+                  <span className="badge badge-ok">{formatRatio(method)}</span>
+                </div>
+                <p className="muted" style={{ margin: 'var(--space-1) 0 var(--space-2)' }}>
+                  {method.summary}
+                </p>
+                <ul className="stack" style={{ margin: 0, paddingLeft: '1.1em' }}>
+                  {method.tips.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+                <p style={{ margin: 'var(--space-2) 0 0' }}>
+                  <a href={method.url} target="_blank" rel="noopener noreferrer">
+                    {method.source} ↗
+                  </a>
+                </p>
+              </div>
+            );
+          })()}
+
           <FeedingForm
             onSubmit={(data) => feedMutation.mutate(data)}
             pending={feedMutation.isPending}
+            method={getMethod(starter.methodId)}
           />
           {feedMutation.isError && (
             <p className="error">{(feedMutation.error as ApiError).message}</p>
@@ -109,6 +137,7 @@ export default function StarterDetail() {
                 </div>
                 <p className="muted" style={{ margin: 'var(--space-1) 0 0' }}>
                   {feeding.flourGrams} g flour · {feeding.waterGrams} g water
+                  {feeding.fedBy && ` · fed by ${feeding.fedBy}`}
                 </p>
                 {feeding.notes && <p style={{ margin: 'var(--space-2) 0 0' }}>{feeding.notes}</p>}
               </li>

@@ -2,12 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from '../lib/apiClient';
 import StarterCard from '../components/StarterCard';
+import { STARTER_METHODS, getMethod, formatRatio } from '../core/starterMethods';
 
 export default function Starters() {
   const queryClient = useQueryClient();
   const [name, setName] = useState('');
   const [flourType, setFlourType] = useState('');
   const [interval, setInterval] = useState('1440');
+  const [methodId, setMethodId] = useState('');
   const [showForm, setShowForm] = useState(false);
 
   const startersQuery = useQuery({ queryKey: ['starters'], queryFn: api.listStarters });
@@ -19,9 +21,19 @@ export default function Starters() {
       setName('');
       setFlourType('');
       setInterval('1440');
+      setMethodId('');
       setShowForm(false);
     },
   });
+
+  function handleMethodChange(id: string) {
+    setMethodId(id);
+    const method = getMethod(id);
+    if (method) {
+      setFlourType(method.flourType);
+      setInterval(String(method.feedingIntervalMinutes));
+    }
+  }
 
   function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -30,6 +42,7 @@ export default function Starters() {
       flourType: flourType.trim(),
       createdAt: new Date().toISOString(),
       feedingIntervalMinutes: Number(interval) || 1440,
+      methodId: methodId || null,
     });
   }
 
@@ -45,6 +58,26 @@ export default function Starters() {
       {showForm && (
         <form onSubmit={handleCreate} className="card">
           <h3>New starter</h3>
+          <div className="field">
+            <label htmlFor="method">Follow a method (optional)</label>
+            <select
+              id="method"
+              value={methodId}
+              onChange={(e) => handleMethodChange(e.target.value)}
+            >
+              <option value="">Custom / no method</option>
+              {STARTER_METHODS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name} ({formatRatio(m)})
+                </option>
+              ))}
+            </select>
+            {getMethod(methodId) && (
+              <p className="muted" style={{ margin: 'var(--space-1) 0 0' }}>
+                {getMethod(methodId)!.summary}
+              </p>
+            )}
+          </div>
           <div className="field">
             <label htmlFor="name">Name</label>
             <input id="name" value={name} onChange={(e) => setName(e.target.value)} required />

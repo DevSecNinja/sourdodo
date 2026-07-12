@@ -2,7 +2,16 @@
 // POST /api/bakes — record a bake.
 
 import type { Env } from '../_lib';
-import { json, badRequest, uuid, nowIso, isNonEmptyString, mapBake, readJson } from '../_lib';
+import {
+  json,
+  badRequest,
+  uuid,
+  nowIso,
+  isNonEmptyString,
+  mapBake,
+  readJson,
+  getCurrentPerson,
+} from '../_lib';
 import type { BakeRow, BakeCreate } from '../../../src/core/types';
 
 function validateRating(rating: unknown): boolean {
@@ -23,10 +32,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!validateRating(body.rating)) return badRequest('rating must be an integer between 1 and 5');
 
   const id = uuid();
+  const bakedBy = getCurrentPerson(request, env);
   await env.DB.prepare(
     `INSERT INTO bakes
-       (id, bake_date, recipe_id, starter_id, rating, notes, crumb, crust, rise, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       (id, bake_date, recipe_id, starter_id, rating, notes, crumb, crust, rise, baked_by, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
     .bind(
       id,
@@ -38,6 +48,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       body.crumb ?? null,
       body.crust ?? null,
       body.rise ?? null,
+      bakedBy,
       nowIso(),
     )
     .run();

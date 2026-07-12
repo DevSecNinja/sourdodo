@@ -12,6 +12,7 @@ import {
   isNonNegativeNumber,
   mapFeeding,
   readJson,
+  getCurrentPerson,
 } from '../../_lib';
 import type { FeedingRow, FeedingCreate } from '../../../../src/core/types';
 
@@ -44,11 +45,21 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }
   if (!isNonNegativeNumber(body.waterGrams)) return badRequest('waterGrams must be a number ≥ 0');
 
   const id = uuid();
+  const fedBy = getCurrentPerson(request, env);
   await env.DB.prepare(
-    `INSERT INTO feedings (id, starter_id, fed_at, flour_grams, water_grams, notes, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO feedings (id, starter_id, fed_at, flour_grams, water_grams, notes, fed_by, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
   )
-    .bind(id, starterId, body.fedAt, body.flourGrams, body.waterGrams, body.notes ?? null, nowIso())
+    .bind(
+      id,
+      starterId,
+      body.fedAt,
+      body.flourGrams,
+      body.waterGrams,
+      body.notes ?? null,
+      fedBy,
+      nowIso(),
+    )
     .run();
 
   const row = await env.DB.prepare('SELECT * FROM feedings WHERE id = ?').bind(id).first<FeedingRow>();

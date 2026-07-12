@@ -47,6 +47,7 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
       ? body.feedingIntervalMinutes
       : existing.feeding_interval_minutes;
   const notes = body.notes !== undefined ? body.notes : existing.notes;
+  const methodId = body.methodId !== undefined ? body.methodId : existing.method_id;
 
   if (!isNonEmptyString(name)) return badRequest('name cannot be empty');
   if (!isNonEmptyString(flourType)) return badRequest('flourType cannot be empty');
@@ -56,10 +57,10 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
 
   await env.DB.prepare(
     `UPDATE starters
-       SET name = ?, flour_type = ?, feeding_interval_minutes = ?, notes = ?, updated_at = ?
+       SET name = ?, flour_type = ?, feeding_interval_minutes = ?, notes = ?, method_id = ?, updated_at = ?
      WHERE id = ?`,
   )
-    .bind(name.trim(), flourType.trim(), interval, notes ?? null, nowIso(), id)
+    .bind(name.trim(), flourType.trim(), interval, notes ?? null, methodId ?? null, nowIso(), id)
     .run();
 
   const row = await loadStarter(env, id);

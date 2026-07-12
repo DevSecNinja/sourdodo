@@ -25,6 +25,49 @@ export interface Env {
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
   ACCESS_DEV_BYPASS?: string;
+  // Household member names + their Access emails (comma-separated).
+  PERSON_A?: string;
+  PERSON_B?: string;
+  PERSON_A_EMAILS?: string;
+  PERSON_B_EMAILS?: string;
+}
+
+/** The two household member names (defaults: JP and Ly). */
+export function getPeople(env: Env): [string, string] {
+  return [env.PERSON_A?.trim() || 'JP', env.PERSON_B?.trim() || 'Ly'];
+}
+
+/**
+ * Who is acting on this request. In the local demo (ACCESS_DEV_BYPASS) this
+ * comes from the X-Sourdodo-User hint header; in production it is derived from
+ * the Cloudflare Access email (the client hint is ignored for security).
+ */
+export function getCurrentPerson(request: Request, env: Env): string {
+  const [a, b] = getPeople(env);
+
+  if (env.ACCESS_DEV_BYPASS === '1') {
+    const hinted = request.headers.get('X-Sourdodo-User')?.trim();
+    if (hinted === a || hinted === b) return hinted;
+    return a;
+  }
+
+  const email = (request.headers.get('Cf-Access-Authenticated-User-Email') || '')
+    .trim()
+    .toLowerCase();
+  if (!email) return 'Someone';
+  const emailsA = splitEmails(env.PERSON_A_EMAILS);
+  const emailsB = splitEmails(env.PERSON_B_EMAILS);
+  if (emailsA.includes(email)) return a;
+  if (emailsB.includes(email)) return b;
+  return email.split('@')[0] || 'Someone';
+}
+
+function splitEmails(value: string | undefined): string[] {
+  return (value || '')
+    .toLowerCase()
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8' };
@@ -84,6 +127,7 @@ export function mapStarter(row: StarterRow): StarterDTO {
     createdAt: row.created_at,
     feedingIntervalMinutes: row.feeding_interval_minutes,
     notes: row.notes,
+    methodId: row.method_id ?? null,
     updatedAt: row.updated_at,
   };
 }
@@ -96,6 +140,7 @@ export function mapFeeding(row: FeedingRow): FeedingDTO {
     flourGrams: row.flour_grams,
     waterGrams: row.water_grams,
     notes: row.notes,
+    fedBy: row.fed_by ?? null,
     createdAt: row.created_at,
   };
 }
@@ -133,6 +178,7 @@ export function mapBake(row: BakeRow): BakeDTO {
     crumb: row.crumb,
     crust: row.crust,
     rise: row.rise,
+    bakedBy: row.baked_by ?? null,
     createdAt: row.created_at,
   };
 }
