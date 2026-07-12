@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Cloudflare Wrangler / local D1 state
+.wrangler/
+.mf/
+
+# Local dev secrets & env (never commit)
+.dev.vars
+.env
+.env.*
+!.dev.vars.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp

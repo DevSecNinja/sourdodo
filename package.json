@@ -1,0 +1,45 @@
+{
+  "name": "sourdodo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sourdodo — a shared, mobile-first sourdough companion for two partners (starter care, bake timelines, hydration calculator, bake logbook).",
+  "scripts": {
+    "vite:dev": "vite",
+    "dev": "wrangler pages dev --proxy 5173 -- npm run vite:dev",
+    "build": "tsc --noEmit && vite build",
+    "preview": "npm run build && wrangler pages dev dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "d1:create": "wrangler d1 create sourdodo",
+    "d1:migrate": "wrangler d1 migrations apply sourdodo --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply sourdodo --remote",
+    "d1:seed": "wrangler d1 execute sourdodo --local --file=./scripts/seed.sql",
+    "db:reset": "npm run d1:migrate && npm run d1:seed",
+    "deploy": "npm run build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.51.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240718.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.16.0",
+    "@typescript-eslint/parser": "^7.16.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.3",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "jsdom": "^24.1.0",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4",
+    "vitest": "^2.0.3",
+    "wrangler": "^3.65.0"
+  }
+}

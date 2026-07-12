@@ -1,0 +1,24 @@
+name = "sourdodo"
+compatibility_date = "2024-07-01"
+
+# NOTE: `pages_build_output_dir` is intentionally omitted. The dev script uses
+# proxy mode (`wrangler pages dev -- npm run vite:dev`) for Vite HMR + Functions,
+# and Wrangler rejects setting a build output dir together with a proxy command.
+# Deploys pass the directory explicitly (`wrangler pages deploy dist`), and the
+# Cloudflare Pages dashboard/Git integration sets the build output dir there.
+
+# Cloudflare D1 — the single shared datastore, bound as `DB`.
+# For LOCAL dev the database_id can stay as the placeholder below; Wrangler
+# keeps local state under .wrangler/state. For REMOTE, run `npm run d1:create`
+# and paste the returned database_id here before `npm run d1:migrate:remote`.
+[[d1_databases]]
+binding = "DB"
+database_name = "sourdodo"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Non-secret Cloudflare Access verification values used by
+# functions/api/_middleware.ts. Override per-environment in the Pages dashboard.
+# Locally these are ignored because .dev.vars sets ACCESS_DEV_BYPASS=1.
+[vars]
+ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
+ACCESS_AUD = "replace-with-your-access-application-aud"

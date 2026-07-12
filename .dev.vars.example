@@ -1,0 +1,17 @@
+# Local development environment variables for `wrangler pages dev`.
+# Copy this file to `.dev.vars` (which is gitignored) for local development.
+#
+# These are NOT secrets — they only tell the Access-JWT middleware how to verify
+# tokens in production. Locally we bypass verification entirely (see below).
+
+# Your Cloudflare Zero Trust team domain (used to fetch the signing certs at
+# https://<team>.cloudflareaccess.com/cdn-cgi/access/certs).
+ACCESS_TEAM_DOMAIN=your-team.cloudflareaccess.com
+
+# The Access application's Audience (AUD) tag. The middleware checks the JWT
+# `aud` claim equals this value.
+ACCESS_AUD=replace-with-your-access-application-aud
+
+# LOCAL DEV ONLY: skip Cloudflare Access JWT verification so the app is usable
+# without logging in. NEVER set this in production.
+ACCESS_DEV_BYPASS=1

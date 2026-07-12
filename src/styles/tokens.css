@@ -1,0 +1,54 @@
+/* Design tokens: WCAG-AA (>= 4.5:1) colors, spacing, typography for a
+   mobile-first, one-handed layout (FR-026, FR-027). */
+
+:root {
+  /* Brand */
+  --color-crust: #7a4b2b; /* on white: 5.9:1 */
+  --color-crust-strong: #5f3a20; /* darker, for text on tint */
+  --color-crumb: #f7f2ea; /* warm off-white page bg */
+  --color-surface: #ffffff;
+  --color-surface-alt: #fbf7f0;
+
+  /* Text */
+  --color-text: #241c16; /* on crumb: ~14:1 */
+  --color-text-muted: #5b5048; /* on crumb: ~7:1 */
+  --color-border: #e2d7c8;
+
+  /* Status */
+  --color-due: #a3341f; /* due-to-feed / warnings; on white 5.5:1 */
+  --color-due-bg: #fbe9e5;
+  --color-ok: #2f6b3a; /* on white 5.2:1 */
+  --color-ok-bg: #e6f2e8;
+  --color-accent: #b5651d;
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgba(122, 75, 43, 0.45);
+
+  /* Spacing (8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Typography */
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+
+  /* Touch targets — min 44px for one-handed use */
+  --tap-min: 44px;
+
+  /* Bottom nav height, incl. safe-area */
+  --nav-height: 56px;
+}
