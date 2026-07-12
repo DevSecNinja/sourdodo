@@ -1,9 +1,12 @@
 {
   "name": "Sourdodo",
   "short_name": "Sourdodo",
+  "id": "/",
+  "scope": "/",
   "description": "A shared sourdough companion: starter care, bake timelines, hydration, and a bake logbook.",
   "start_url": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f7f2ea",
   "theme_color": "#7a4b2b",
   "icons": [
@@ -11,7 +14,13 @@
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }

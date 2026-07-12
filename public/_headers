@@ -1,0 +1,5 @@
+# Cloudflare Pages headers.
+# Keep the service worker script from being strongly cached so update checks
+# always revalidate against the network (paired with updateViaCache: 'none').
+/service-worker.js
+  Cache-Control: no-cache

@@ -1,0 +1,63 @@
+# mise configuration for Sourdodo — https://mise.jdx.dev
+# Setup:  mise install          (installs the pinned Node)
+# Usage:  mise run <task>       (e.g. `mise run dev`) or `mise dev`
+# List:   mise tasks
+
+[tools]
+node = "20"
+
+[tasks.install]
+description = "Install npm dependencies"
+run = "npm install"
+
+[tasks.dev]
+description = "Run locally (Cloudflare Pages Functions + Vite) — no login, demo bypass"
+run = "npm run dev"
+
+[tasks.build]
+description = "Type-check and build for production"
+run = "npm run build"
+
+[tasks.preview]
+description = "Build and preview the production bundle via Wrangler"
+run = "npm run preview"
+
+[tasks.test]
+description = "Run unit tests (hydration + scheduling + starter status)"
+run = "npm run test"
+
+[tasks.test-watch]
+description = "Run unit tests in watch mode"
+run = "npm run test:watch"
+
+[tasks.typecheck]
+description = "Type-check without emitting"
+run = "npm run typecheck"
+
+[tasks.lint]
+description = "Lint the codebase"
+run = "npm run lint"
+
+[tasks.d1-create]
+description = "Create the remote D1 database"
+run = "npm run d1:create"
+
+[tasks.d1-migrate]
+description = "Apply D1 migrations to the local database"
+run = "npm run d1:migrate"
+
+[tasks.d1-migrate-remote]
+description = "Apply D1 migrations to the remote database"
+run = "npm run d1:migrate:remote"
+
+[tasks.d1-seed]
+description = "Seed the local D1 database with demo data"
+run = "npm run d1:seed"
+
+[tasks.db-reset]
+description = "Re-apply local migrations and reseed demo data"
+run = "npm run db:reset"
+
+[tasks.deploy]
+description = "Build and deploy to Cloudflare Pages"
+run = "npm run deploy"

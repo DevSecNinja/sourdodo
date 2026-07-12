@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sourdodo">
+  <rect width="64" height="64" fill="#7a4b2b" />
+  <!-- Bread kept within the maskable safe zone (central ~40px). -->
+  <path
+    d="M23 39c0-7.5 4.3-13 9-13s9 5.5 9 13c0 2.7-2 5-4.9 5H27.9C25 44 23 41.7 23 39z"
+    fill="#f7f2ea"
+  />
+  <circle cx="29" cy="37" r="1.7" fill="#7a4b2b" />
+  <circle cx="35" cy="35" r="1.7" fill="#7a4b2b" />
+  <circle cx="36.5" cy="40" r="1.4" fill="#7a4b2b" />
+  <circle cx="30" cy="41" r="1.4" fill="#7a4b2b" />
+</svg>

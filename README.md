@@ -24,6 +24,8 @@ Built to run entirely on **Cloudflare** with nothing to self-host:
 - **Bake logbook** — record how each loaf turned out (rating, notes, crumb,
   crust, rise) and browse past bakes.
 - **Export / backup** — download the full dataset as JSON or CSV; no lock-in.
+- **Installable PWA** — add it to your home screen for an app-like, offline-
+  capable experience; it auto-updates on every deploy.
 
 ## Tech stack
 
@@ -74,6 +76,36 @@ middleware is skipped locally — perfect for testing together without any login
 | `npm run db:reset` | Re-apply local migrations and reseed demo data |
 | `npm run deploy` | Build and deploy to Cloudflare Pages |
 
+### Using mise (optional)
+
+Tooling is pinned with [mise](https://mise.jdx.dev). The npm scripts are also
+exposed as mise tasks, so you don't need a specific Node installed globally:
+
+```bash
+mise install        # installs the pinned Node (see mise.toml)
+mise run dev        # same as `npm run dev`  (also: mise dev)
+mise tasks          # list all wrapped tasks
+```
+
+Task names mirror the npm scripts with `:` replaced by `-` (e.g.
+`mise run d1-migrate`, `mise run db-reset`).
+
+### Install as an app (PWA)
+
+Sourdodo is a Progressive Web App. On a phone, open the deployed site and choose
+**Add to Home Screen** (iOS Safari) or **Install app** (Android Chrome) to run it
+full-screen. A service worker caches the app shell for fast loads and offline
+resilience (your data still needs connectivity to sync).
+
+**Auto-update / cache busting:** each build stamps a `BUILD_ID` of
+`<commit-sha>-<timestamp>` (from `CF_PAGES_COMMIT_SHA`, falling back to git). A
+Vite plugin generates `service-worker.js` with that id as the cache key and the
+real content-hashed asset list, and the SW is registered as
+`/service-worker.js?v=<BUILD_ID>` with `updateViaCache: 'none'`. When a new
+version deploys, open clients detect it (on load, hourly, and on window focus)
+and reload once the new worker activates. The service worker is only active in
+production builds — local `npm run dev` is unaffected.
+
 ---
 
 ## Production setup
@@ -110,12 +142,16 @@ the Cloudflare dashboard — **no app code required**.
 2. Add an **Allow** policy that includes **only the two partners' email
    addresses** (Include → Emails).
 3. Add a login method:
-   - **Sign in with Apple** — add Apple as an OIDC identity provider. This
-     requires an **Apple Developer Program** membership (**$99/year**) to create
-     a Services ID + key. *(Optional.)*
-   - **Email One-Time PIN** — a **zero-cost** fallback that emails a login code
-     to your allow-listed addresses (works with your iCloud/Apple emails).
-   - Google is also fine if you both use Gmail.
+   - **Email One-Time PIN (recommended)** — built into Access, **zero cost and
+     zero setup**. It emails a 6-digit code to your allow-listed addresses and
+     works with your **iCloud/Apple emails** (or any email). No third-party app
+     registration required.
+   - **Google** — a nice one-tap option if you both use Gmail (free OAuth app).
+   - **Sign in with Apple** *(optional)* — only if you specifically want the
+     Apple button. It requires an **Apple Developer Program** membership
+     (**$99/year**) to create a Services ID + key, so it's not worth it just for
+     two people — Email OTP to your iCloud address gets you the same result for
+     free.
 4. Copy the application's **AUD** tag and your **team domain** into the Pages
    project's environment variables:
    - `ACCESS_AUD` = the Access application AUD

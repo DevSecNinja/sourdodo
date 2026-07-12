@@ -43,15 +43,15 @@ this once in the Cloudflare dashboard after the Pages project exists:
    **Emails** = the two partners' addresses only. No one else can reach the app.
 4. **Choose an identity provider** (Access abstracts the IdP, so any of these
    works):
-   - **Sign in with Apple (recommended primary)**: add Apple as an OIDC IdP in
-     Zero Trust. Honest note: this requires an **Apple Developer Program
-     account ($99/year)** to create a **Services ID + key** for the OIDC
-     integration.
-   - **Email One-Time PIN (zero-cost fallback)**: Access emails a one-time code
+   - **Email One-Time PIN (recommended primary)**: Access emails a one-time code
      to the allow-listed addresses — works directly with the partners'
-     iCloud/Apple email addresses, no IdP setup and no cost. Recommended if you
-     don't want the Apple Developer subscription.
+     iCloud/Apple email addresses, with **no IdP setup and no cost**. This is the
+     chosen default.
    - **Google (alternative)**: add Google as an OIDC IdP at no cost if preferred.
+   - **Sign in with Apple (optional)**: add Apple as an OIDC IdP in Zero Trust.
+     Honest note: this requires an **Apple Developer Program account ($99/year)**
+     to create a **Services ID + key** — not worth it just for two people; Email
+     OTP to an iCloud address gives the same result for free.
 5. **Configure the middleware** with the two **non-secret** values it needs to
    verify the Access JWT: your team domain (for the certs URL
    `https://<team>.cloudflareaccess.com/cdn-cgi/access/certs`) and the
@@ -93,8 +93,8 @@ Run these against local dev or the deployed URL, on a phone-sized viewport.
    Cloudflare Access shows its **login screen**; the app is never served.
 2. Sign in with an email that is **not** in the Access policy → **denied**; no
    app content or API is reachable.
-3. Sign in as one of the two partners (Sign in with Apple, or the email
-   one-time-PIN fallback) → the app loads and `GET /api/starters` → **200**.
+3. Sign in as one of the two partners (email one-time PIN, or another configured
+   IdP) → the app loads and `GET /api/starters` → **200**.
 4. Send an API request that bypasses Access with a missing/invalid
    `Cf-Access-Jwt-Assertion` header → the middleware returns **401** (edge
    defense-in-depth). ✅ Data is not publicly accessible.
