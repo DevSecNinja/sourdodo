@@ -1,3 +1,4 @@
+---
 openapi: 3.1.0
 info:
   title: Sourdodo MVP API
@@ -25,7 +26,8 @@ tags:
 paths:
   /starters:
     get:
-      tags: [starters]
+      tags:
+        - starters
       summary: List all starters (shared)
       responses:
         '200':
@@ -34,69 +36,74 @@ paths:
             application/json:
               schema:
                 type: array
-                items: { $ref: '#/components/schemas/StarterWithStatus' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+                items: {$ref: '#/components/schemas/StarterWithStatus'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     post:
-      tags: [starters]
+      tags:
+        - starters
       summary: Create a starter (FR-005)
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/StarterCreate' }
+            schema: {$ref: '#/components/schemas/StarterCreate'}
       responses:
         '201':
           description: Created
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Starter' }
-        '400': { $ref: '#/components/responses/ValidationError' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Starter'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /starters/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
     get:
-      tags: [starters]
+      tags:
+        - starters
       summary: Get one starter with derived feeding status (FR-008, FR-010)
       responses:
         '200':
           description: Starter
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/StarterWithStatus' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/StarterWithStatus'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     patch:
-      tags: [starters]
+      tags:
+        - starters
       summary: Update a starter (e.g. feeding interval, FR-009)
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/StarterUpdate' }
+            schema: {$ref: '#/components/schemas/StarterUpdate'}
       responses:
         '200':
           description: Updated
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Starter' }
-        '400': { $ref: '#/components/responses/ValidationError' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Starter'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     delete:
-      tags: [starters]
+      tags:
+        - starters
       summary: Delete a starter (cascades feedings)
       responses:
-        '204': { description: Deleted }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': {description: Deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /starters/{id}/feedings:
     parameters:
       - $ref: '#/components/parameters/Id'
     get:
-      tags: [feedings]
+      tags:
+        - feedings
       summary: List a starter's feedings in chronological order (FR-007)
       responses:
         '200':
@@ -105,41 +112,44 @@ paths:
             application/json:
               schema:
                 type: array
-                items: { $ref: '#/components/schemas/Feeding' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+                items: {$ref: '#/components/schemas/Feeding'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     post:
-      tags: [feedings]
+      tags:
+        - feedings
       summary: Log a feeding (FR-006)
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/FeedingCreate' }
+            schema: {$ref: '#/components/schemas/FeedingCreate'}
       responses:
         '201':
           description: Created
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Feeding' }
-        '400': { $ref: '#/components/responses/ValidationError' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Feeding'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /feedings/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
     delete:
-      tags: [feedings]
+      tags:
+        - feedings
       summary: Delete a feeding
       responses:
-        '204': { description: Deleted }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': {description: Deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /recipes:
     get:
-      tags: [recipes]
+      tags:
+        - recipes
       summary: List recipes with their ingredients (FR-016)
       responses:
         '200':
@@ -148,73 +158,78 @@ paths:
             application/json:
               schema:
                 type: array
-                items: { $ref: '#/components/schemas/Recipe' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+                items: {$ref: '#/components/schemas/Recipe'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     post:
-      tags: [recipes]
+      tags:
+        - recipes
       summary: Create a recipe with baker's-percentage ingredients
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/RecipeCreate' }
+            schema: {$ref: '#/components/schemas/RecipeCreate'}
       responses:
         '201':
           description: Created
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Recipe' }
+              schema: {$ref: '#/components/schemas/Recipe'}
         '400':
           description: >
             Validation error, including missing/zero flour base
             (flour ingredients must sum to 100%).
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Error' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Error'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /recipes/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
     get:
-      tags: [recipes]
+      tags:
+        - recipes
       summary: Get one recipe with ingredients
       responses:
         '200':
           description: Recipe
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Recipe' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Recipe'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     patch:
-      tags: [recipes]
+      tags:
+        - recipes
       summary: Update a recipe and/or its ingredients
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/RecipeCreate' }
+            schema: {$ref: '#/components/schemas/RecipeCreate'}
       responses:
         '200':
           description: Updated
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Recipe' }
-        '400': { $ref: '#/components/responses/ValidationError' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Recipe'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     delete:
-      tags: [recipes]
+      tags:
+        - recipes
       summary: Delete a recipe (bakes referencing it keep history via SET NULL)
       responses:
-        '204': { description: Deleted }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': {description: Deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /bakes:
     get:
-      tags: [bakes]
+      tags:
+        - bakes
       summary: List bakes, newest first (FR-023)
       responses:
         '200':
@@ -223,67 +238,72 @@ paths:
             application/json:
               schema:
                 type: array
-                items: { $ref: '#/components/schemas/Bake' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+                items: {$ref: '#/components/schemas/Bake'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     post:
-      tags: [bakes]
+      tags:
+        - bakes
       summary: Record a bake (FR-021, FR-022)
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/BakeCreate' }
+            schema: {$ref: '#/components/schemas/BakeCreate'}
       responses:
         '201':
           description: Created
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Bake' }
-        '400': { $ref: '#/components/responses/ValidationError' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Bake'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /bakes/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
     get:
-      tags: [bakes]
+      tags:
+        - bakes
       summary: Get one bake
       responses:
         '200':
           description: Bake
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Bake' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Bake'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     patch:
-      tags: [bakes]
+      tags:
+        - bakes
       summary: Update a bake
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/BakeCreate' }
+            schema: {$ref: '#/components/schemas/BakeCreate'}
       responses:
         '200':
           description: Updated
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Bake' }
-        '400': { $ref: '#/components/responses/ValidationError' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Bake'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     delete:
-      tags: [bakes]
+      tags:
+        - bakes
       summary: Delete a bake
       responses:
-        '204': { description: Deleted }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': {description: Deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /schedules:
     get:
-      tags: [schedules]
+      tags:
+        - schedules
       summary: List saved bake timelines with steps
       responses:
         '200':
@@ -292,10 +312,11 @@ paths:
             application/json:
               schema:
                 type: array
-                items: { $ref: '#/components/schemas/Schedule' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+                items: {$ref: '#/components/schemas/Schedule'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     post:
-      tags: [schedules]
+      tags:
+        - schedules
       summary: >
         Save a feeding-to-bake timeline (target time + ordered steps).
         Step times are derived client-side by the pure scheduler; the API
@@ -304,41 +325,44 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ScheduleCreate' }
+            schema: {$ref: '#/components/schemas/ScheduleCreate'}
       responses:
         '201':
           description: Created
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Schedule' }
-        '400': { $ref: '#/components/responses/ValidationError' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Schedule'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /schedules/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
     get:
-      tags: [schedules]
+      tags:
+        - schedules
       summary: Get one schedule with steps
       responses:
         '200':
           description: Schedule
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Schedule' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {$ref: '#/components/schemas/Schedule'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
     delete:
-      tags: [schedules]
+      tags:
+        - schedules
       summary: Delete a schedule (cascades steps)
       responses:
-        '204': { description: Deleted }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+        '204': {description: Deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
   /export:
     get:
-      tags: [export]
+      tags:
+        - export
       summary: Export the full dataset in an open format (FR-025, Principle IV)
       parameters:
         - name: format
@@ -346,7 +370,9 @@ paths:
           required: false
           schema:
             type: string
-            enum: [json, csv]
+            enum:
+              - json
+              - csv
             default: json
       responses:
         '200':
@@ -355,10 +381,10 @@ paths:
             returns a zip of one CSV per table (Content-Type application/zip).
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/ExportBundle' }
+              schema: {$ref: '#/components/schemas/ExportBundle'}
             application/zip:
-              schema: { type: string, format: binary }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+              schema: {type: string, format: binary}
+        '401': {$ref: '#/components/responses/Unauthorized'}
 
 components:
   securitySchemes:
@@ -378,219 +404,281 @@ components:
       name: id
       in: path
       required: true
-      schema: { type: string, format: uuid }
+      schema: {type: string, format: uuid}
 
   responses:
     Unauthorized:
       description: Request did not pass Cloudflare Access / the Access JWT is missing or invalid
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/Error' }
+          schema: {$ref: '#/components/schemas/Error'}
     NotFound:
       description: Resource not found
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/Error' }
+          schema: {$ref: '#/components/schemas/Error'}
     ValidationError:
       description: Request failed validation
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/Error' }
+          schema: {$ref: '#/components/schemas/Error'}
 
   schemas:
     Error:
       type: object
-      required: [error]
+      required:
+        - error
       properties:
         error:
           type: object
-          required: [code, message]
+          required:
+            - code
+            - message
           properties:
-            code: { type: string }
-            message: { type: string }
+            code: {type: string}
+            message: {type: string}
 
     Starter:
       type: object
-      required: [id, name, flourType, createdAt, feedingIntervalMinutes, updatedAt]
+      required:
+        - id
+        - name
+        - flourType
+        - createdAt
+        - feedingIntervalMinutes
+        - updatedAt
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        flourType: { type: string }
-        createdAt: { type: string, format: date-time }
-        feedingIntervalMinutes: { type: integer, minimum: 1 }
-        notes: { type: string, nullable: true }
-        updatedAt: { type: string, format: date-time }
+        id: {type: string, format: uuid}
+        name: {type: string}
+        flourType: {type: string}
+        createdAt: {type: string, format: date-time}
+        feedingIntervalMinutes: {type: integer, minimum: 1}
+        notes: {type: string, nullable: true}
+        updatedAt: {type: string, format: date-time}
     StarterWithStatus:
       allOf:
         - $ref: '#/components/schemas/Starter'
         - type: object
           properties:
-            lastFedAt: { type: string, format: date-time, nullable: true }
-            minutesSinceLastFeeding: { type: integer, nullable: true }
-            isDue: { type: boolean }
-            nextDueAt: { type: string, format: date-time, nullable: true }
+            lastFedAt: {type: string, format: date-time, nullable: true}
+            minutesSinceLastFeeding: {type: integer, nullable: true}
+            isDue: {type: boolean}
+            nextDueAt: {type: string, format: date-time, nullable: true}
     StarterCreate:
       type: object
-      required: [name, flourType, createdAt]
+      required:
+        - name
+        - flourType
+        - createdAt
       properties:
-        name: { type: string, minLength: 1 }
-        flourType: { type: string, minLength: 1 }
-        createdAt: { type: string, format: date-time }
-        feedingIntervalMinutes: { type: integer, minimum: 1, default: 1440 }
-        notes: { type: string, nullable: true }
+        name: {type: string, minLength: 1}
+        flourType: {type: string, minLength: 1}
+        createdAt: {type: string, format: date-time}
+        feedingIntervalMinutes: {type: integer, minimum: 1, default: 1440}
+        notes: {type: string, nullable: true}
     StarterUpdate:
       type: object
       properties:
-        name: { type: string, minLength: 1 }
-        flourType: { type: string, minLength: 1 }
-        feedingIntervalMinutes: { type: integer, minimum: 1 }
-        notes: { type: string, nullable: true }
+        name: {type: string, minLength: 1}
+        flourType: {type: string, minLength: 1}
+        feedingIntervalMinutes: {type: integer, minimum: 1}
+        notes: {type: string, nullable: true}
 
     Feeding:
       type: object
-      required: [id, starterId, fedAt, flourGrams, waterGrams, createdAt]
+      required:
+        - id
+        - starterId
+        - fedAt
+        - flourGrams
+        - waterGrams
+        - createdAt
       properties:
-        id: { type: string, format: uuid }
-        starterId: { type: string, format: uuid }
-        fedAt: { type: string, format: date-time }
-        flourGrams: { type: number, minimum: 0 }
-        waterGrams: { type: number, minimum: 0 }
-        notes: { type: string, nullable: true }
-        createdAt: { type: string, format: date-time }
+        id: {type: string, format: uuid}
+        starterId: {type: string, format: uuid}
+        fedAt: {type: string, format: date-time}
+        flourGrams: {type: number, minimum: 0}
+        waterGrams: {type: number, minimum: 0}
+        notes: {type: string, nullable: true}
+        createdAt: {type: string, format: date-time}
     FeedingCreate:
       type: object
-      required: [fedAt, flourGrams, waterGrams]
+      required:
+        - fedAt
+        - flourGrams
+        - waterGrams
       properties:
-        fedAt: { type: string, format: date-time }
-        flourGrams: { type: number, minimum: 0 }
-        waterGrams: { type: number, minimum: 0 }
-        notes: { type: string, nullable: true }
+        fedAt: {type: string, format: date-time}
+        flourGrams: {type: number, minimum: 0}
+        waterGrams: {type: number, minimum: 0}
+        notes: {type: string, nullable: true}
 
     RecipeIngredient:
       type: object
-      required: [id, name, kind, bakerPercent, sortOrder]
+      required:
+        - id
+        - name
+        - kind
+        - bakerPercent
+        - sortOrder
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string, minLength: 1 }
-        kind: { type: string, enum: [flour, water, salt, levain, other] }
-        bakerPercent: { type: number, minimum: 0 }
-        sortOrder: { type: integer }
+        id: {type: string, format: uuid}
+        name: {type: string, minLength: 1}
+        kind: {type: string, enum: [flour, water, salt, levain, other]}
+        bakerPercent: {type: number, minimum: 0}
+        sortOrder: {type: integer}
     RecipeIngredientInput:
       type: object
-      required: [name, kind, bakerPercent]
+      required:
+        - name
+        - kind
+        - bakerPercent
       properties:
-        name: { type: string, minLength: 1 }
-        kind: { type: string, enum: [flour, water, salt, levain, other] }
-        bakerPercent: { type: number, minimum: 0 }
-        sortOrder: { type: integer }
+        name: {type: string, minLength: 1}
+        kind: {type: string, enum: [flour, water, salt, levain, other]}
+        bakerPercent: {type: number, minimum: 0}
+        sortOrder: {type: integer}
     Recipe:
       type: object
-      required: [id, name, levainHydrationPercent, ingredients, createdAt, updatedAt]
+      required:
+        - id
+        - name
+        - levainHydrationPercent
+        - ingredients
+        - createdAt
+        - updatedAt
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        description: { type: string, nullable: true }
-        levainHydrationPercent: { type: number, minimum: 0, default: 100 }
+        id: {type: string, format: uuid}
+        name: {type: string}
+        description: {type: string, nullable: true}
+        levainHydrationPercent: {type: number, minimum: 0, default: 100}
         ingredients:
           type: array
-          items: { $ref: '#/components/schemas/RecipeIngredient' }
-        createdAt: { type: string, format: date-time }
-        updatedAt: { type: string, format: date-time }
+          items: {$ref: '#/components/schemas/RecipeIngredient'}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
     RecipeCreate:
       type: object
-      required: [name, ingredients]
+      required:
+        - name
+        - ingredients
       description: >
         Ingredients MUST include at least one flour ingredient and flour
         percentages MUST sum to 100 (baker's-percentage base). Enforced server-
         and client-side.
       properties:
-        name: { type: string, minLength: 1 }
-        description: { type: string, nullable: true }
-        levainHydrationPercent: { type: number, minimum: 0, default: 100 }
+        name: {type: string, minLength: 1}
+        description: {type: string, nullable: true}
+        levainHydrationPercent: {type: number, minimum: 0, default: 100}
         ingredients:
           type: array
           minItems: 1
-          items: { $ref: '#/components/schemas/RecipeIngredientInput' }
+          items: {$ref: '#/components/schemas/RecipeIngredientInput'}
 
     Bake:
       type: object
-      required: [id, bakeDate, createdAt]
+      required:
+        - id
+        - bakeDate
+        - createdAt
       properties:
-        id: { type: string, format: uuid }
-        bakeDate: { type: string, format: date-time }
-        recipeId: { type: string, format: uuid, nullable: true }
-        starterId: { type: string, format: uuid, nullable: true }
-        rating: { type: integer, minimum: 1, maximum: 5, nullable: true }
-        notes: { type: string, nullable: true }
-        crumb: { type: string, nullable: true }
-        crust: { type: string, nullable: true }
-        rise: { type: string, nullable: true }
-        createdAt: { type: string, format: date-time }
+        id: {type: string, format: uuid}
+        bakeDate: {type: string, format: date-time}
+        recipeId: {type: string, format: uuid, nullable: true}
+        starterId: {type: string, format: uuid, nullable: true}
+        rating: {type: integer, minimum: 1, maximum: 5, nullable: true}
+        notes: {type: string, nullable: true}
+        crumb: {type: string, nullable: true}
+        crust: {type: string, nullable: true}
+        rise: {type: string, nullable: true}
+        createdAt: {type: string, format: date-time}
     BakeCreate:
       type: object
-      required: [bakeDate]
+      required:
+        - bakeDate
       properties:
-        bakeDate: { type: string, format: date-time }
-        recipeId: { type: string, format: uuid, nullable: true }
-        starterId: { type: string, format: uuid, nullable: true }
-        rating: { type: integer, minimum: 1, maximum: 5, nullable: true }
-        notes: { type: string, nullable: true }
-        crumb: { type: string, nullable: true }
-        crust: { type: string, nullable: true }
-        rise: { type: string, nullable: true }
+        bakeDate: {type: string, format: date-time}
+        recipeId: {type: string, format: uuid, nullable: true}
+        starterId: {type: string, format: uuid, nullable: true}
+        rating: {type: integer, minimum: 1, maximum: 5, nullable: true}
+        notes: {type: string, nullable: true}
+        crumb: {type: string, nullable: true}
+        crust: {type: string, nullable: true}
+        rise: {type: string, nullable: true}
 
     ScheduleStep:
       type: object
-      required: [id, name, durationMinutes, sortOrder]
+      required:
+        - id
+        - name
+        - durationMinutes
+        - sortOrder
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string, minLength: 1 }
-        durationMinutes: { type: integer, minimum: 0 }
-        sortOrder: { type: integer }
+        id: {type: string, format: uuid}
+        name: {type: string, minLength: 1}
+        durationMinutes: {type: integer, minimum: 0}
+        sortOrder: {type: integer}
     ScheduleStepInput:
       type: object
-      required: [name, durationMinutes, sortOrder]
+      required:
+        - name
+        - durationMinutes
+        - sortOrder
       properties:
-        name: { type: string, minLength: 1 }
-        durationMinutes: { type: integer, minimum: 0 }
-        sortOrder: { type: integer }
+        name: {type: string, minLength: 1}
+        durationMinutes: {type: integer, minimum: 0}
+        sortOrder: {type: integer}
     Schedule:
       type: object
-      required: [id, targetBakeAt, steps, createdAt]
+      required:
+        - id
+        - targetBakeAt
+        - steps
+        - createdAt
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string, nullable: true }
-        targetBakeAt: { type: string, format: date-time }
-        recipeId: { type: string, format: uuid, nullable: true }
+        id: {type: string, format: uuid}
+        name: {type: string, nullable: true}
+        targetBakeAt: {type: string, format: date-time}
+        recipeId: {type: string, format: uuid, nullable: true}
         steps:
           type: array
-          items: { $ref: '#/components/schemas/ScheduleStep' }
-        createdAt: { type: string, format: date-time }
+          items: {$ref: '#/components/schemas/ScheduleStep'}
+        createdAt: {type: string, format: date-time}
     ScheduleCreate:
       type: object
-      required: [targetBakeAt, steps]
+      required:
+        - targetBakeAt
+        - steps
       properties:
-        name: { type: string, nullable: true }
-        targetBakeAt: { type: string, format: date-time }
-        recipeId: { type: string, format: uuid, nullable: true }
+        name: {type: string, nullable: true}
+        targetBakeAt: {type: string, format: date-time}
+        recipeId: {type: string, format: uuid, nullable: true}
         steps:
           type: array
           minItems: 1
-          items: { $ref: '#/components/schemas/ScheduleStepInput' }
+          items: {$ref: '#/components/schemas/ScheduleStepInput'}
 
     ExportBundle:
       type: object
       description: Full dataset export (JSON format).
-      required: [exportedAt, starters, feedings, recipes, recipeIngredients, bakes, schedules, scheduleSteps]
+      required:
+        - exportedAt
+        - starters
+        - feedings
+        - recipes
+        - recipeIngredients
+        - bakes
+        - schedules
+        - scheduleSteps
       properties:
-        exportedAt: { type: string, format: date-time }
-        starters: { type: array, items: { $ref: '#/components/schemas/Starter' } }
-        feedings: { type: array, items: { $ref: '#/components/schemas/Feeding' } }
-        recipes: { type: array, items: { $ref: '#/components/schemas/Recipe' } }
-        recipeIngredients: { type: array, items: { $ref: '#/components/schemas/RecipeIngredient' } }
-        bakes: { type: array, items: { $ref: '#/components/schemas/Bake' } }
-        schedules: { type: array, items: { $ref: '#/components/schemas/Schedule' } }
-        scheduleSteps: { type: array, items: { $ref: '#/components/schemas/ScheduleStep' } }
+        exportedAt: {type: string, format: date-time}
+        starters: {type: array, items: {$ref: '#/components/schemas/Starter'}}
+        feedings: {type: array, items: {$ref: '#/components/schemas/Feeding'}}
+        recipes: {type: array, items: {$ref: '#/components/schemas/Recipe'}}
+        recipeIngredients: {type: array, items: {$ref: '#/components/schemas/RecipeIngredient'}}
+        bakes: {type: array, items: {$ref: '#/components/schemas/Bake'}}
+        schedules: {type: array, items: {$ref: '#/components/schemas/Schedule'}}
+        scheduleSteps: {type: array, items: {$ref: '#/components/schemas/ScheduleStep'}}
 
 security:
   - accessJwt: []

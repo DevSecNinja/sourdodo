@@ -74,7 +74,7 @@ export function scaleCalculation(
 - **Flour base**: the sum of `bakerPercent` for `kind === 'flour'` must equal 100 (within a small epsilon). `validateFormula` rejects otherwise. `calculateRecipe` on an invalid formula throws.
 - **`flourWeight` basis**: `grams` is the total flour weight; every ingredient weight = `flourGrams * bakerPercent / 100`.
 - **`doughWeight` basis**: solve `flourGrams` such that the sum of all ingredient weights equals the target dough weight, then compute as above. (Sum of all percentages ÷ 100 gives the dough-to-flour ratio.)
-- **Levain split**: a `levain` ingredient of weight *L* at hydration *h*% contributes `L * 100/(100+h)` flour and `L * h/(100+h)` water to the hydration totals. With the default `h = 100`, that is half and half.
+- **Levain split**: a `levain` ingredient of weight _L_ at hydration _h_% contributes `L * 100/(100+h)` flour and `L * h/(100+h)` water to the hydration totals. With the default `h = 100`, that is half and half.
 - **Hydration**: `totalWaterGrams / totalFlourGrams * 100`, counting levain-contributed flour/water. Salt/other do not affect hydration.
 - **Weights are non-negative**; extreme small/large scale factors stay proportional (edge case: extreme scaling).
 - **Determinism**: identical inputs always yield identical outputs (FR-020, SC-006).
