@@ -9,7 +9,7 @@ Built to run entirely on **Cloudflare** with nothing to self-host:
 - **Cloudflare Pages** — hosts the app, deploys on git push
 - **Cloudflare Pages Functions** — the small API layer (`functions/api/`)
 - **Cloudflare D1** — serverless SQLite, the single shared datastore
-- **Cloudflare Access** (Zero Trust) — logs the two of you in *in front of* the
+- **Cloudflare Access** (Zero Trust) — logs the two of you in _in front of_ the
   app, so there is no login code to maintain
 
 ## Features
@@ -66,15 +66,15 @@ middleware is skipped locally — perfect for testing together without any login
 
 ### Useful scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Cloudflare Pages dev (Functions + D1) with the Vite SPA |
-| `npm run test` | Vitest unit tests for `src/core` (hydration + scheduling) |
-| `npm run typecheck` | `tsc --noEmit` (strict) |
-| `npm run lint` | ESLint |
-| `npm run build` | Type-check + production build to `dist/` |
-| `npm run db:reset` | Re-apply local migrations and reseed demo data |
-| `npm run deploy` | Build and deploy to Cloudflare Pages |
+| Script              | What it does                                              |
+| ------------------- | --------------------------------------------------------- |
+| `npm run dev`       | Cloudflare Pages dev (Functions + D1) with the Vite SPA   |
+| `npm run test`      | Vitest unit tests for `src/core` (hydration + scheduling) |
+| `npm run typecheck` | `tsc --noEmit` (strict)                                   |
+| `npm run lint`      | ESLint                                                    |
+| `npm run build`     | Type-check + production build to `dist/`                  |
+| `npm run db:reset`  | Re-apply local migrations and reseed demo data            |
+| `npm run deploy`    | Build and deploy to Cloudflare Pages                      |
 
 ### Using mise (optional)
 
@@ -147,7 +147,7 @@ the Cloudflare dashboard — **no app code required**.
      works with your **iCloud/Apple emails** (or any email). No third-party app
      registration required.
    - **Google** — a nice one-tap option if you both use Gmail (free OAuth app).
-   - **Sign in with Apple** *(optional)* — only if you specifically want the
+   - **Sign in with Apple** _(optional)_ — only if you specifically want the
      Apple button. It requires an **Apple Developer Program** membership
      (**$99/year**) to create a Services ID + key, so it's not worth it just for
      two people — Email OTP to your iCloud address gets you the same result for

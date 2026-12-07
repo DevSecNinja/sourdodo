@@ -9,7 +9,7 @@ no native datetime type); weights are **grams** (`REAL`), intervals/durations ar
 exports.
 
 Because there is one shared account, the `household` concept from the spec is
-represented implicitly (the whole database *is* the household). No `household`
+represented implicitly (the whole database _is_ the household). No `household`
 table is needed for the MVP (Principle I / YAGNI); access is enforced **before**
 any request reaches the app by **Cloudflare Access** (Zero Trust), whose policy
 admits only the two partners, and additionally by the Pages Functions
@@ -18,7 +18,7 @@ every `/api/*` request \u2014 not by any row column.
 
 **Per-partner attribution is out of scope for the MVP.** Cloudflare Access does
 forward the authenticated partner's email (via the JWT /
-`Cf-Access-Authenticated-User-Email` header), which would *optionally* allow
+`Cf-Access-Authenticated-User-Email` header), which would _optionally_ allow
 attributing entries to a specific partner later. The MVP intentionally stores a
 single shared dataset with **no** `author`/owner column on any table, so no
 schema complexity is added for attribution now (Principle I / YAGNI); it can be
@@ -44,15 +44,15 @@ erDiagram
 
 A living culture the couple keeps healthy (FR-005, FR-008, FR-009).
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `id` | TEXT PK | UUID |
-| `name` | TEXT NOT NULL | e.g. "Doughston" |
-| `flour_type` | TEXT NOT NULL | e.g. "rye", "AP wheat" |
-| `created_at` | TEXT NOT NULL | ISO-8601 UTC; starter creation date |
+| Field                      | Type                          | Notes                                                           |
+| -------------------------- | ----------------------------- | --------------------------------------------------------------- |
+| `id`                       | TEXT PK                       | UUID                                                            |
+| `name`                     | TEXT NOT NULL                 | e.g. "Doughston"                                                |
+| `flour_type`               | TEXT NOT NULL                 | e.g. "rye", "AP wheat"                                          |
+| `created_at`               | TEXT NOT NULL                 | ISO-8601 UTC; starter creation date                             |
 | `feeding_interval_minutes` | INTEGER NOT NULL DEFAULT 1440 | default 24h (spec Assumptions); adjustable per starter (FR-009) |
-| `notes` | TEXT NULL | optional free text |
-| `updated_at` | TEXT NOT NULL | ISO-8601 UTC; last modification |
+| `notes`                    | TEXT NULL                     | optional free text                                              |
+| `updated_at`               | TEXT NOT NULL                 | ISO-8601 UTC; last modification                                 |
 
 **Validation**: `name`, `flour_type` non-empty; `feeding_interval_minutes` > 0.
 **Derived (not stored)**: "last fed" time, "time ago", and the "due" indicator are
@@ -64,15 +64,15 @@ feedings (edge case: "last fed" reflects the max `fed_at`, not insert order).
 
 One feeding event for a starter (FR-006, FR-007).
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `id` | TEXT PK | UUID |
-| `starter_id` | TEXT NOT NULL FK → `starters(id)` ON DELETE CASCADE | |
-| `fed_at` | TEXT NOT NULL | ISO-8601 UTC; the feeding timestamp (may be back-dated) |
-| `flour_grams` | REAL NOT NULL | ≥ 0 |
-| `water_grams` | REAL NOT NULL | ≥ 0 |
-| `notes` | TEXT NULL | optional observations (rise, smell, bubbles) |
-| `created_at` | TEXT NOT NULL | ISO-8601 UTC; when the row was recorded |
+| Field         | Type                                                | Notes                                                   |
+| ------------- | --------------------------------------------------- | ------------------------------------------------------- |
+| `id`          | TEXT PK                                             | UUID                                                    |
+| `starter_id`  | TEXT NOT NULL FK → `starters(id)` ON DELETE CASCADE |                                                         |
+| `fed_at`      | TEXT NOT NULL                                       | ISO-8601 UTC; the feeding timestamp (may be back-dated) |
+| `flour_grams` | REAL NOT NULL                                       | ≥ 0                                                     |
+| `water_grams` | REAL NOT NULL                                       | ≥ 0                                                     |
+| `notes`       | TEXT NULL                                           | optional observations (rise, smell, bubbles)            |
+| `created_at`  | TEXT NOT NULL                                       | ISO-8601 UTC; when the row was recorded                 |
 
 **Validation**: `flour_grams` ≥ 0, `water_grams` ≥ 0.
 **Ordering**: history returned by `fed_at` ascending/descending regardless of
@@ -85,14 +85,14 @@ One feeding event for a starter (FR-006, FR-007).
 A formula in baker's percentages (FR-016). Weights and hydration are **derived**
 by `src/core/hydration.ts`, never stored.
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `id` | TEXT PK | UUID |
-| `name` | TEXT NOT NULL | |
-| `description` | TEXT NULL | optional |
+| Field                      | Type                      | Notes                                                                                                    |
+| -------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `id`                       | TEXT PK                   | UUID                                                                                                     |
+| `name`                     | TEXT NOT NULL             |                                                                                                          |
+| `description`              | TEXT NULL                 | optional                                                                                                 |
 | `levain_hydration_percent` | REAL NOT NULL DEFAULT 100 | hydration of the starter/levain used, for splitting its flour/water in hydration math (spec Assumptions) |
-| `created_at` | TEXT NOT NULL | ISO-8601 UTC |
-| `updated_at` | TEXT NOT NULL | ISO-8601 UTC |
+| `created_at`               | TEXT NOT NULL             | ISO-8601 UTC                                                                                             |
+| `updated_at`               | TEXT NOT NULL             | ISO-8601 UTC                                                                                             |
 
 **Validation**: must have exactly-or-at-least the flour base; see ingredients.
 
@@ -101,39 +101,40 @@ by `src/core/hydration.ts`, never stored.
 Each line of a recipe as a baker's percentage relative to flour = 100%
 (FR-016..FR-020).
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `id` | TEXT PK | UUID |
-| `recipe_id` | TEXT NOT NULL FK → `recipes(id)` ON DELETE CASCADE | |
-| `name` | TEXT NOT NULL | e.g. "Bread flour", "Water", "Salt", "Levain" |
-| `kind` | TEXT NOT NULL | one of `flour` \| `water` \| `salt` \| `levain` \| `other` (CHECK constraint) |
-| `baker_percent` | REAL NOT NULL | percentage of total flour weight; flour ingredients sum to 100 |
-| `sort_order` | INTEGER NOT NULL DEFAULT 0 | display order |
+| Field           | Type                                               | Notes                                                                         |
+| --------------- | -------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `id`            | TEXT PK                                            | UUID                                                                          |
+| `recipe_id`     | TEXT NOT NULL FK → `recipes(id)` ON DELETE CASCADE |                                                                               |
+| `name`          | TEXT NOT NULL                                      | e.g. "Bread flour", "Water", "Salt", "Levain"                                 |
+| `kind`          | TEXT NOT NULL                                      | one of `flour` \| `water` \| `salt` \| `levain` \| `other` (CHECK constraint) |
+| `baker_percent` | REAL NOT NULL                                      | percentage of total flour weight; flour ingredients sum to 100                |
+| `sort_order`    | INTEGER NOT NULL DEFAULT 0                         | display order                                                                 |
 
 **Validation (enforced in `src/core` + API)**:
+
 - A recipe MUST contain at least one `flour` ingredient with positive percent; the `flour` ingredients' percentages MUST sum to 100 (baker's-percentage base). Rejects the "zero/missing flour" edge case (FR-017 guard).
 - `baker_percent` ≥ 0.
 - `kind` restricted by CHECK to the five values above.
-**Hydration derivation**: total flour = flour ingredients + flour portion of any
-`levain` (from `levain_hydration_percent`); total water = water ingredients +
-water portion of `levain`; hydration = water ÷ flour × 100 (FR-018).
+  **Hydration derivation**: total flour = flour ingredients + flour portion of any
+  `levain` (from `levain_hydration_percent`); total water = water ingredients +
+  water portion of `levain`; hydration = water ÷ flour × 100 (FR-018).
 
 ## 5. Bake (`bakes`)
 
 A logbook entry for a baked loaf (FR-021..FR-023).
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `id` | TEXT PK | UUID |
-| `bake_date` | TEXT NOT NULL | ISO-8601 UTC (date of the bake) |
-| `recipe_id` | TEXT NULL FK → `recipes(id)` ON DELETE SET NULL | recipe used (optional) |
-| `starter_id` | TEXT NULL FK → `starters(id)` ON DELETE SET NULL | starter used (optional) |
-| `rating` | INTEGER NULL | simple 1–5 scale (spec Assumptions); nullable |
-| `notes` | TEXT NULL | free-text notes |
-| `crumb` | TEXT NULL | optional outcome detail |
-| `crust` | TEXT NULL | optional outcome detail |
-| `rise` | TEXT NULL | optional outcome detail |
-| `created_at` | TEXT NOT NULL | ISO-8601 UTC |
+| Field        | Type                                             | Notes                                         |
+| ------------ | ------------------------------------------------ | --------------------------------------------- |
+| `id`         | TEXT PK                                          | UUID                                          |
+| `bake_date`  | TEXT NOT NULL                                    | ISO-8601 UTC (date of the bake)               |
+| `recipe_id`  | TEXT NULL FK → `recipes(id)` ON DELETE SET NULL  | recipe used (optional)                        |
+| `starter_id` | TEXT NULL FK → `starters(id)` ON DELETE SET NULL | starter used (optional)                       |
+| `rating`     | INTEGER NULL                                     | simple 1–5 scale (spec Assumptions); nullable |
+| `notes`      | TEXT NULL                                        | free-text notes                               |
+| `crumb`      | TEXT NULL                                        | optional outcome detail                       |
+| `crust`      | TEXT NULL                                        | optional outcome detail                       |
+| `rise`       | TEXT NULL                                        | optional outcome detail                       |
+| `created_at` | TEXT NOT NULL                                    | ISO-8601 UTC                                  |
 
 **Validation**: if present, `rating` between 1 and 5 (CHECK). References use
 `ON DELETE SET NULL` so deleting a recipe/starter never destroys bake history
@@ -142,29 +143,29 @@ A logbook entry for a baked loaf (FR-021..FR-023).
 ## 6. Schedule (`schedules`) — a feeding-to-bake timeline
 
 A target bake time plus the chosen process; steps live in `schedule_steps`
-(FR-011..FR-015). Step *times* are computed by `src/core/scheduling.ts` from the
+(FR-011..FR-015). Step _times_ are computed by `src/core/scheduling.ts` from the
 stored durations working backward from `target_bake_at`, so a persisted schedule
 is fully reproducible.
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `id` | TEXT PK | UUID |
-| `name` | TEXT NULL | optional label, e.g. "Saturday boule" |
-| `target_bake_at` | TEXT NOT NULL | ISO-8601 UTC; when the loaf should be ready |
-| `recipe_id` | TEXT NULL FK → `recipes(id)` ON DELETE SET NULL | optional linked recipe |
-| `created_at` | TEXT NOT NULL | ISO-8601 UTC |
+| Field            | Type                                            | Notes                                       |
+| ---------------- | ----------------------------------------------- | ------------------------------------------- |
+| `id`             | TEXT PK                                         | UUID                                        |
+| `name`           | TEXT NULL                                       | optional label, e.g. "Saturday boule"       |
+| `target_bake_at` | TEXT NOT NULL                                   | ISO-8601 UTC; when the loaf should be ready |
+| `recipe_id`      | TEXT NULL FK → `recipes(id)` ON DELETE SET NULL | optional linked recipe                      |
+| `created_at`     | TEXT NOT NULL                                   | ISO-8601 UTC                                |
 
 ## 7. Schedule Step (`schedule_steps`)
 
 An ordered step of a schedule's process, with a duration (FR-011, FR-012).
 
-| Field | Type | Notes |
-|-------|------|-------|
-| `id` | TEXT PK | UUID |
-| `schedule_id` | TEXT NOT NULL FK → `schedules(id)` ON DELETE CASCADE | |
-| `name` | TEXT NOT NULL | e.g. "Feed", "Levain ready", "Mix", "Bulk", "Shape", "Proof", "Bake" |
-| `duration_minutes` | INTEGER NOT NULL | length of this step |
-| `sort_order` | INTEGER NOT NULL | 0 = first (feed) … n = last (bake) |
+| Field              | Type                                                 | Notes                                                                |
+| ------------------ | ---------------------------------------------------- | -------------------------------------------------------------------- |
+| `id`               | TEXT PK                                              | UUID                                                                 |
+| `schedule_id`      | TEXT NOT NULL FK → `schedules(id)` ON DELETE CASCADE |                                                                      |
+| `name`             | TEXT NOT NULL                                        | e.g. "Feed", "Levain ready", "Mix", "Bulk", "Shape", "Proof", "Bake" |
+| `duration_minutes` | INTEGER NOT NULL                                     | length of this step                                                  |
+| `sort_order`       | INTEGER NOT NULL                                     | 0 = first (feed) … n = last (bake)                                   |
 
 **Validation**: `duration_minutes` ≥ 0; `sort_order` unique within a schedule.
 **Default process** (spec Assumptions) is provided by the app as sensible default
@@ -184,9 +185,9 @@ bake before saving. Achievability (would a step need to start in the past?) is a
 ## Concurrency (Principle V, FR-004)
 
 Every create is an `INSERT` of a new UUID row, so simultaneous additions by both
-partners never collide or overwrite each other. Edits to the *same* row are
+partners never collide or overwrite each other. Edits to the _same_ row are
 last-write-wins (acceptable for two cooperating users); this never silently
-discards a *different* entry. No optimistic-locking column is added for the MVP
+discards a _different_ entry. No optimistic-locking column is added for the MVP
 (YAGNI); an `updated_at` field exists on mutable entities if conflict UX is
 wanted later.
 

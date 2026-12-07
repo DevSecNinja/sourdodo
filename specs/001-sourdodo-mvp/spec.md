@@ -8,7 +8,7 @@
 
 **Input**: User description: "A small, shared web app for a couple to manage their sourdough journey — combining starter care tracking, a bake logbook, a feeding-to-bake schedule/timeline, and a recipe & hydration calculator into one coherent, mobile-first, shared experience."
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 Sourdodo is used by **two people (a couple) sharing one household account**, mostly on phones in the kitchen and occasionally on a desktop browser. All data is shared between the two partners: anything one person records is immediately visible to the other. The stories below are prioritized as independently shippable slices; each delivers real value on its own.
 
@@ -108,7 +108,7 @@ Both partners rely on the app as the single source of truth. Data survives refre
 - **Concurrent edits by both partners**: When both partners add entries around the same time, neither person's entry is silently discarded.
 - **Offline / poor kitchen connectivity**: Attempting to record data with degraded connectivity gives clear feedback rather than silently losing an entry (graceful failure; full offline support is out of scope — see Assumptions).
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -160,7 +160,7 @@ Both partners rely on the app as the single source of truth. Data survives refre
 - **FR-026**: The system MUST be usable mobile-first and one-handed in a kitchen: primary actions (log a feeding, start/plan a bake, view the schedule) MUST be reachable and tappable on a phone without horizontal scrolling or zooming.
 - **FR-027**: The system MUST meet WCAG AA contrast (at least 4.5:1 for body text) for readable use in a kitchen.
 
-### Key Entities *(include if feature involves data)*
+### Key Entities _(include if feature involves data)_
 
 - **Household / Account**: The shared context owned by the two partners; scopes and secures all data to those two users.
 - **Starter**: A living sourdough culture with a name, flour type, creation date, and configurable feeding interval; has many feedings.
@@ -169,7 +169,7 @@ Both partners rely on the app as the single source of truth. Data survives refre
 - **Process / Timeline**: A chosen sequence of ordered baking steps with durations, plus a target bake time, from which a schedule of step times is generated.
 - **Bake**: A record of a baked loaf, with a date, references to the recipe/starter used, a rating, notes, and optional crumb/crust/rise outcome details.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 
